@@ -10,4 +10,14 @@ instance_name: name of the interface instance can be called in the class with va
     Declaration of virtual interface in the class
     `Example: Virtual intf vif;
 * Accessing of uninitialized virtual interface result in fatal error
-* 
+* The virtual interface can be declare in the class or which can be initialized by using the function argument i.e it can call the actual interface in the particular class and create the instance of interface in that class
+
+     `Example: function new(virtual intf vif);`  
+
+Calling the actual interface 'intf'  to declare the virtual interface in the class using the procedure argument instance of interface can be declare in function argument by using  new() construct. 
+*  The virtual interface can be accessed by class properties as **virtual_instance_name.variable;  
+
+`Example : vif.a`  
+
+ vif is a virtual_instance_name;  
+ a is the variable/property of class  
