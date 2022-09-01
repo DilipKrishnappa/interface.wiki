@@ -8,16 +8,24 @@ interface_name: name of the interface
 instance_name: name of the interface instance can be called in the class with variables Ex: vif.variable;
 * The virtual interface must be declared before using it in the program. 
     Declaration of virtual interface in the class
-    `Example: Virtual intf vif;
-* Accessing of uninitialized virtual interface result in fatal error
+    `Example: Virtual intf vif;  
+
+* Accessing of uninitialized virtual interface result in fatal error.
+
+* The virtual interface can be passed as argument to the task and function methods.    
+
 * The virtual interface can be declare in the class or which can be initialized by using the function argument i.e it can call the actual interface in the particular class and create the instance of interface in that class
 
      `Example: function new(virtual intf vif);`  
 
+* The virtual interface can be passed as argument to the task and function methods
 Calling the actual interface 'intf'  to declare the virtual interface in the class using the procedure argument instance of interface can be declare in function argument by using  new() construct. 
+
 *  The virtual interface can be accessed by class properties as **virtual_instance_name.variable;  
 
 `Example : vif.a`  
 
  vif is a virtual_instance_name;  
  a is the variable/property of class  
+
+* The signal virtual interface variable represent the different interface instance in different time through out the simulation time
