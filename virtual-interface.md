@@ -4,9 +4,9 @@
 
    `synatax: virtual interface_name instance_name;`
 
-interface_name: name of the interface
-instance_name: name of the interface instance can be called in the class with variables Ex: vif.variable;
-* The virtual interface must be declared before using it in the program. 
+interface_name: name of the interface  
+instance_name: name of the interface instance can be called in the class with variables Ex: vif.variable;  
+* The virtual interface must be initialized in the class pointing to actual interface.
     Declaration of virtual interface in the class
     `Example: Virtual intf vif;  
 
@@ -14,14 +14,14 @@ instance_name: name of the interface instance can be called in the class with va
 
 * The virtual interface can be passed as argument to the task and function methods.    
 
-* The virtual interface can be declare in the class or which can be initialized by using the function argument i.e it can call the actual interface in the particular class and create the instance of interface in that class
+* The virtual interface can be a property of class and which is  initialized by using the function argument i.e it can call the actual interface in the particular class and create the instance of interface in that class
 
      `Example: function new(virtual intf vif);`  
 
-* The virtual interface can be passed as argument to the task and function methods
-Calling the actual interface 'intf'  to declare the virtual interface in the class using the procedure argument instance of interface can be declare in function argument by using  new() construct. 
+* The virtual interface can be passed as argument to the function methods
+Calling the actual interface 'intf'  to declare the virtual interface in the class using the procedure or in function argument by using  new() construct. 
 
-*  The virtual interface can be accessed by class properties as **virtual_instance_name.variable;  
+*  The interface variables can be accessed by  virtual interface handles inside the class function and task methods as **virtual_instance_name.variable;  
 
 `Example : vif.a`  
 
