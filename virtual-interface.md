@@ -30,4 +30,4 @@ Calling the actual interface 'intf'  to declare the virtual interface in the cla
 
 * The signal virtual interface variable represent the different interface instance in different time through out the simulation time
 
-Example1: MUltiplication of two number using the virtual interface
+Example1: Multiplication of two number 
