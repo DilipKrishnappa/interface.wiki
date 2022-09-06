@@ -21,7 +21,7 @@ instance_name: name of the interface instance can be called in the class with va
 * The virtual interface can be passed as argument to the function methods
 Calling the actual interface 'intf'  to declare the virtual interface in the class using the procedure or in function argument by using  new() construct. 
 
-*  The interface variables can be accessed by  virtual interface handles inside the class function and task methods as **virtual_instance_name.variable;  
+*  The interface variables can be accessed by  virtual interface handles inside the class function and task methods as **virtual_instance_name.variable**;  
 
 `Example : vif.a`  
 
@@ -29,3 +29,5 @@ Calling the actual interface 'intf'  to declare the virtual interface in the cla
  a is the variable/property of class  
 
 * The signal virtual interface variable represent the different interface instance in different time through out the simulation time
+
+Example1: MUltiplication of two number using the virtual interface
