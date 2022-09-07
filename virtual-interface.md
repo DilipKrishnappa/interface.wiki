@@ -49,4 +49,7 @@ Calling the actual interface 'intf'  to declare the virtual interface in the cla
              ......
              endtask
              endclass
-Example1: Multiplication of two number 
+
+Example1: Multiplication of two number
+
+ 
