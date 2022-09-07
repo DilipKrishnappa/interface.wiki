@@ -50,6 +50,73 @@ Calling the actual interface 'intf'  to declare the virtual interface in the cla
              endtask
              endclass
 
-Example1: Multiplication of two number
+Example1: Fulladder 
+
+  **Interface module of full adder**
+
+    `interface adder();
+     logic in_a,in_b,in_c;
+      logic out_sum,out_carry;
+     endinterface
+
+**Virtual Interface declaration inside the class**
+
+      `//class:driver.sv
+        class driver;
+ 
+       //Declaration of virtual interface
+       //syntax: virtual interface_name interface_instance;
+       virtual adder vif;
+ 
+       //constructor
+       function new(virtual adder vif);
+        //this.vif refer to class driver
+       //vif refer to the function argument
+       this.vif = vif;
+ 
+     endfunction
+    //task
+     task run();
+ 
+       repeat(10) begin
+      //interface_instance.variable
+      vif.in_a = $random;
+      vif.in_b = $random;
+       vif.in_c = $random;
+       $display("");
+       $display("//INPUT:Values  \n a=%0b, b=%0b, cin =%0b", vif.in_a,vif.in_b, vif.in_c);
+        #5;
+       $display("");
+      $display("//OUTPUT: \n sum=%0b, carry = %0b\n", vif.out_sum, vif.out_carry);
+ 
+    end
+   endtask
+ endclass
+ 
+
+**Top module of full adder**
+
+      //including the test.sv and interface.sv files
+    `include "test.sv"
+    `include "interface.sv"
+ 
+     //module:top
+     module top;
+    //creating  an instance of interface
+     adder intf();
+ 
+    // the instance of test  t1.
+     test t1(intf);
+ 
+    //fulladder DUT instance , connecting the interface signal to instance DUT
+    fulladder dut(.in_a(intf.in_a), .in_b(intf.in_b), .in_c(intf.in_c), .out_sum    (intf.out_sum), .out_carry(intf.out_carry));
+    endmodule
+ 
+Below figure shows the output of full adder 
+
+
+
+
+
 
  
