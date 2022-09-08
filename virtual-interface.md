@@ -28,7 +28,7 @@ Calling the actual interface 'intf'  to declare the virtual interface in the cla
  vif is a virtual_instance_name;  
  a is the variable/property of class  
 
-* The signal virtual interface variable represent the different interface instance in different time through out the simulation time
+* The keyword/signal virtual interface variable represent the different interface instance in different time through out the simulation time
 
 
         syntax: interface <interface_name>();  
@@ -112,7 +112,20 @@ Example1: Fulladder
     fulladder dut(.in_a(intf.in_a), .in_b(intf.in_b), .in_c(intf.in_c), .out_sum    (intf.out_sum), .out_carry(intf.out_carry));
     endmodule
  
-Below figure shows the output of full adder 
+
+
+**Below figure shows the design block of the code:**
+
+![Untitled Diagram (9)](https://user-images.githubusercontent.com/110412474/189041289-6b5d0e96-1d6b-4478-b39e-f61a12b3fbea.jpg)
+ 
+                                     Fig.1: Design Block diagram
+
+Here in the Figure:1, the driver is a class here we declare the virtual interface because inside the class we cannot call the interface directly because interface is static component and class is dynamic component. so this virtual keyword is used to create the instance in the class (it will create the memory space) inside the class. In driver we generates the random stimulus and send to the interface, the DUT signals are connected to interface. The DUT output is given to the interface the test block consist of class and the top module consist of all the component such as test, interface and DUT the instance of all component is created in the Top module/block.
+
+**Below figure shows the output of full adder:**
+Here in the Figure.2 shows the output of full adder where a, b & cin are the input of 
+
+![fulladder output](https://user-images.githubusercontent.com/110412474/189043253-50ccf9fc-da80-4534-b14e-c01dce833a4f.JPG)
 
 
 
