@@ -122,10 +122,14 @@ Example1: Fulladder
 
 Here in the Figure:1, the driver is a class here we declare the virtual interface because inside the class we cannot call the interface directly because interface is static component and class is dynamic component. so this virtual keyword is used to create the instance in the class (it will create the memory space) inside the class. In driver we generates the random stimulus and send to the interface, the DUT signals are connected to interface. The DUT output is given to the interface the test block consist of class and the top module consist of all the component such as test, interface and DUT the instance of all component is created in the Top module/block.
 
-**Below figure shows the output of full adder:**
-Here in the Figure.2 shows the output of full adder where a, b & cin are the input of 
+
+
+**Below figure shows the output of full adder:**  
+Here in the Figure.2 shows the output of full adder where a, b & cin are the input of the full adder, sum and carry are the output of the fulladder
 
 ![fulladder output](https://user-images.githubusercontent.com/110412474/189043253-50ccf9fc-da80-4534-b14e-c01dce833a4f.JPG)
+
+                                    Fig: Output of Full adder 
 
 
 
