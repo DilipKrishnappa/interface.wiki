@@ -127,7 +127,8 @@ Here in the Figure:1, the driver is a class here we declare the virtual interfac
 **Below figure shows the output of full adder:**  
 Here in the Figure.2 shows the output of full adder where a, b & cin are the input of the full adder, sum and carry are the output of the fulladder
 
-![fulladder](https://user-images.githubusercontent.com/110412474/189057830-1c3db232-b99a-4805-b4b8-d86519afdfe6.jpg)
+![fulladder2](https://user-images.githubusercontent.com/110412474/189060356-85fe8f93-5938-4ce4-8c31-fdb898712487.jpg)
+
 
 
                                     Fig: Output of Full adder 
