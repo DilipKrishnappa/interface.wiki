@@ -46,14 +46,122 @@ wave form @posedge clock
 
 ![image](https://user-images.githubusercontent.com/110412474/190889374-4515e80d-db33-4daa-a695-ae120fdfc43f.png)
 
-test side[23]=d_tb_drive:1 q_dut_sample:1  
+`test side[23]=d_tb_drive:1 q_dut_sample:1  `
 
 Here at negative edge the DUT is triggered 
 wave form @negedge clock
 
 ![image](https://user-images.githubusercontent.com/110412474/190889429-fc69ec23-b308-4526-8130-daa5109802c2.png)
 
- DUT side [25]=d_tb_drive:1 q_dut_sample:1
+` DUT side [25]=d_tb_drive:1 q_dut_sample:1`
+
+**output of d_ff for all clock cycles**
+
+![image](https://user-images.githubusercontent.com/110412474/190889483-16485595-1296-41d4-9d9e-d1f71f1701a7.png)
+
+**Example code:**
+
+**DUT code:**
+
+
+      module:d_flipflop   
+     module d_flipflop(dff.dut intf);  
+ 
+      //clocking block cd  
+      always @(intf.cd)  
+
+     //Non-Blocking assignment   
+     intf.cd.q <= intf.cd.d;  
+ 
+      endmodule : d_flipflop    
+
+**Interface code:**
+
+
+     `//module: Interface  
+     interface dff(input clk);    
+
+    //declare the signals    
+    logic d;   
+    logic q;   
+
+     //Clocking block for dut    
+     clocking cd @(negedge clk);   
+      default input #1step output #0;   
+        output q;   
+         input d;    
+       endclocking     
+  
+    //modport for dut    
+      modport dut(clocking cd);    
+
+    //modport for tb     
+    modport tb(input q, output d, input clk);`   
+   
+     
+     endinterface: endmodule    
+
+**Test code:**
+
+
+     //module: test
+      module test(dff.tb intf);
+  
+      //task:drv
+      task drv;
+  
+    //loop
+    repeat(10)
+      begin
+    //test triggering at posedge
+        @(posedge intf.clk )
+
+
+    //randomzing the d
+       #3ns;
+    intf.d <= $random;
+     $display("test side[%0t]=d_tb_drive:%d q_dut_sample:%d",$time,intf.d, intf.q);
+      end
+      $finish;
+     endtask 
+  
+     //calling the task drv
+     initial
+       begin
+       drv();
+       end 
+     endmodule :test
+
+**Top module**
+
+     //including the file test.sv and interface.sv  
+      
+         include "test.sv"      
+         include "interface.sv"    
+ 
+     module top;
+      
+     bit clk=1;
+ 
+     initial
+    forever #5 clk = ~clk;
+
+     //creating interface instance
+       dff intf(clk);
+
+     //d_flipflop instance
+      d_flipflop t1(intf);  
+
+    //test Instance
+     test t2(intf);
+
+     initial
+     $monitor("DUT side [%0t]=d_tb_drive:%d q_dut_sample:%d",$time,intf.cd.d, intf.cd.q);
+      endmodule : Top
+
+
+
+
 
 
 
