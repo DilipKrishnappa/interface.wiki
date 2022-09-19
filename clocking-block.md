@@ -2,6 +2,28 @@ Example D_flipflop
 
 ![clocking block](https://user-images.githubusercontent.com/110412474/190890934-67850b63-33fc-4009-a977-4539941d2a15.jpg)
 
+### Clocking Skew
+
+The below figure shows the Input skew and output skew    
+
+![image](https://user-images.githubusercontent.com/110484152/188549973-1030d92b-3525-460f-a83a-eb51cc694689.png)  
+
+                                         Fig 2: Input skew and output skew    
+
+Input  signals are sampling with respect to the clock event. If an input skew is specified then the signal is sampled at skew time units before the clock event. Then the  output signals are driving skew simulation time units after the corresponding clock event. Input  skew is implicitly negative because it happens before the clock.   
+
+In Input skew, the input signal sampled at the end of previous step ie, postponed region and output signal sampled at after some time corresponding  to their clock event ie, Observed Region. In Output skew is positive because it refers the time after the clock event.  
+
+Eg. default input #3ps output #2
+
+**Syntax**    
+
+`clocking cb @(posedge clk);`  
+`default input #1step output #0;`  
+`input  from_Dut;`  
+`output to_Dut;`  
+`endclocking`    
+
 ## CASE : 1
 
 
