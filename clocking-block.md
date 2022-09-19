@@ -29,7 +29,7 @@ Eg. default input #3ps output #2
 
 ![posedge_df_cb](https://user-images.githubusercontent.com/110448382/190957995-a87993b5-0aeb-491f-80b4-caf6775d81ff.png)
 
-In this case both DUT and Test is triggered at positive edge.  
+In this case both DUT (clocking block clock) and Test is triggered at positive edge (interface clock).  
 Here in this scenario, the wave form output and display statement output is mismatching.  
 the output is shown in the below figure  
 
@@ -146,8 +146,8 @@ the output is shown in the below figure
 
 ![negedge_dff_cb](https://user-images.githubusercontent.com/110448382/190958047-e7f3e81c-e8df-490d-bddb-c8f8c58a50fa.png)
 
-In this case both DUT  is triggered at negative edge and Test is triggered at positive edge.  
-Here in this scenario, the wave form output is mismatching with respect to the test(tb) and DUT waveform is matching and display statement output is matching.  
+In this case both DUT  is triggered at negative edge (clocking block clock) and Test is triggered at positive edge (same interface clock).  
+Here in this scenario, the wave form output is mismatching with respect to the test(tb) and DUT waveform is matching, display statement output is matching.  
 the output is shown in the below figure  
 
 **Example code:**
@@ -262,7 +262,7 @@ the output is shown in the below figure
 
 ## CASE : 3
 
-In this case both DUT  is triggered at negative edge and Test is triggered at positive edge.  
+In this case both DUT  is triggered at negative edge (clocking block clock) and Test is triggered at positive edge (interface clock).  
 Here in this scenario, the wave form output DUT and Tb is matching and display statement output is matching.  
 here we randomizing the value of 'd' after some delay time, so that the waveform is matching in this case-3 compared to case-2  
 the output is shown in the below figure  
