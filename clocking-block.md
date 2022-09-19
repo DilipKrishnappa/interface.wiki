@@ -59,12 +59,17 @@ wave form @negedge clock
 
 ![image](https://user-images.githubusercontent.com/110412474/190889483-16485595-1296-41d4-9d9e-d1f71f1701a7.png)
 
+**Transcript output**
+
+![dff_cb_ss1](https://user-images.githubusercontent.com/110448382/190952853-f6aa412a-e397-460a-ae05-8e7ae44c831f.png)
+
+
 **Example code:**
 
 **DUT code:**
 
 
-      module:d_flipflop   
+     // module:d_flipflop   
      module d_flipflop(dff.dut intf);  
  
       //clocking block cd  
@@ -78,7 +83,7 @@ wave form @negedge clock
 **Interface code:**
 
 
-     `//module: Interface  
+     //module: Interface  
      interface dff(input clk);    
 
     //declare the signals    
@@ -98,8 +103,7 @@ wave form @negedge clock
     //modport for tb     
     modport tb(input q, output d, input clk);`   
    
-     
-     endinterface: endmodule    
+     endinterface: dff    
 
 **Test code:**
 
@@ -136,8 +140,8 @@ wave form @negedge clock
 
      //including the file test.sv and interface.sv  
       
-         include "test.sv"      
-         include "interface.sv"    
+         `include "test.sv"      
+         `include "interface.sv"    
  
      module top;
       
@@ -157,7 +161,7 @@ wave form @negedge clock
 
      initial
      $monitor("DUT side [%0t]=d_tb_drive:%d q_dut_sample:%d",$time,intf.cd.d, intf.cd.q);
-      endmodule : Top
+      endmodule : top
 
 
 ![clocking block](https://user-images.githubusercontent.com/110412474/190890934-67850b63-33fc-4009-a977-4539941d2a15.jpg)
