@@ -4,6 +4,11 @@ Example D_flipflop
 
 ## CASE : 1
 
+
+![posedge_df_cb](https://user-images.githubusercontent.com/110448382/190957995-a87993b5-0aeb-491f-80b4-caf6775d81ff.png)
+
+
+
 **Example code:**
 
 **DUT code:**
@@ -113,7 +118,10 @@ Example D_flipflop
 
 
 
-## CASE : 3
+## CASE : 2
+
+![negedge_dff_cb](https://user-images.githubusercontent.com/110448382/190958047-e7f3e81c-e8df-490d-bddb-c8f8c58a50fa.png)
+
 
 **Example code:**
 
@@ -225,7 +233,7 @@ Example D_flipflop
 
 
 
-## CASE : 4
+## CASE : 3
 
 **Example code:**
 
