@@ -125,7 +125,7 @@ the output is shown in the below figure
 ![negedge_dff_cb](https://user-images.githubusercontent.com/110448382/190958047-e7f3e81c-e8df-490d-bddb-c8f8c58a50fa.png)
 
 In this case both DUT  is triggered at negative edge and Test is triggered at positive edge.  
-Here in this scenario, the wave form output is mismatching and display statement output is matching.  
+Here in this scenario, the wave form output is mismatching with respect to the test(tb) and DUT waveform is matching and display statement output is matching.  
 the output is shown in the below figure  
 
 **Example code:**
@@ -241,7 +241,7 @@ the output is shown in the below figure
 ## CASE : 3
 
 In this case both DUT  is triggered at negative edge and Test is triggered at positive edge.  
-Here in this scenario, the wave form output is matching and display statement output is matching.  
+Here in this scenario, the wave form output DUT and Tb is matching and display statement output is matching.  
 here we randomizing the value of 'd' after some delay time, so that the waveform is matching in this case-3 compared to case-2  
 the output is shown in the below figure  
 
