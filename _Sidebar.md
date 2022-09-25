@@ -1,4 +1,6 @@
 * [01. clocking block](https://github.com/DilipKrishnappa/interface/wiki/clocking-block/_edit)
-  * [https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--1]
-  * [https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--2]
-  * [https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--3]   
+  * [clocking block](https://github.com/DilipKrishnappa/interface/wiki/clocking-block#clocking-block)
+  * [Clocking skew](https://github.com/DilipKrishnappa/interface/wiki/clocking-block#clocking-skew)
+  * [CASE:1](https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--1)
+  * [CASE:2](https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--2)
+  * [CASE:3](https://github.com/DilipKrishnappa/interface/wiki/clocking-block#case--3)   
