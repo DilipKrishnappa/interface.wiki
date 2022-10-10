@@ -29,7 +29,8 @@ The above example we use reset as the checker. The disable iff is used only insi
 
    //testbench
 
-  `module AND_Gate;
+  
+     `module AND_Gate;
    reg A;
 reg B;
 reg clk;
