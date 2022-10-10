@@ -31,35 +31,66 @@ The above example we use reset as the checker. The disable iff is used only insi
 
   
      `module AND_Gate;
-   reg A;
-reg B;
-reg clk;
-wire Y;
-reg rst;
+     reg A;
+     reg B;
+     reg clk;
+     wire Y;
+    reg rst;
+    //Design instantiation
+    andgate inst(.A(A), .B(B), .Y(Y), .clk(clk), .rst(rst));
+    always #5 clk = ~clk;
+    initial
+     begin
+     clk<=1;
+      A<=0;
+      B<=0;
+      rst <=0;//assertion is enabled
 
-//Design instantiation
-andgate inst(.A(A), .B(B), .Y(Y), .clk(clk), .rst(rst));
+      #10
+     A<=0;
+     B<=1;
 
-  always #5 clk = ~clk;
-  initial
-  begin
-  clk<=1;
-  A<=0;
-  B<=0;
-  rst <=0;//assertion is enabled
+      #10
+     A<=1;
+     B<=0;
+     
+       #10
+     A<=0;
+     B<=1;
 
-  #10
-  A<=0;
-  B<=1;
+      #10
+     A<=1;
+     B<=0;
 
-  #10
-  A<=1;
-  B<=0;
+    rst <=1; // assertion is disable
+      #12
+     A<=1;
+     B<=1;
+     #100 $finish;  
+      end  
+     //-------------------------------------------------------  
+     // Disable iff is used to disable the property when the  
+     // reset is active. Assertion output is disable whether it  
+     // failure or pass  
+     //-------------------------------------------------------
+     property p;  
+     @(posedge clk) disable iff(rst) //disable if reset is assereted  
+     A&&B;  
+    endproperty  
 
-  // rst<=1; //assertion is disabled
+    assert property (p) $display("%0t,A=%0b and B=%0b, assertion success\n",$time,A,B);  
+    else $display("%0t, A=%0b and B=%0b,assertion failure\n", $time,A,B);  
 
+     endmodule:AND_Gate  
 
+**output:**
 
+In the below figure reset is a checker if rst=0, the property is enabled and gives the assertion output while at 40ns rst=1, the property is disabled and the assertion output is not checked. The disable iff is used when we do not want to check some output of assertion.
+
+![disable2](https://user-images.githubusercontent.com/110412474/194813908-0fe3704e-2688-44dc-8fe2-bdbe0ae28a03.JPG)
+
+                                       Fig: Disable iff output
+ 
 
 
 # ended 
