@@ -96,4 +96,6 @@ In the below figure reset is a checker if rst=0, the property is enabled and giv
 # ended 
 The keyword "ended" is attached to the sequence name, while using more than one sequence in the program, the ending point of the sequences can be used as a synchronization point 
 
-Below in the code snippet property checks that, sequence seq_1 and seq_2 match at the same clock cycle because used the '|->' overlap implication operator. the end point of the sequences does the synchronization.
+Below in the code snippet In the property checks that, by using keyword "ended" in `Ex: seq1.ended |-> ##4 seq2.ended`, in this the seq1 is executed after from next clock cycle it will count for 4clock cycle,give the output of seq2 whether the condition of seq2 is fail or success. in this case the condition of seq2 is evaluated within the 4clock cycle whether it is pass of fail
+
+Without using ended keyword `Ex:seq1 |-> ##4 seq2 `in this example it will execute the seq1 condition initially and then after 4 clock cycle delay it will execute the condition of seq2. Here the condition of seq2 is evaluated after 4 clock cycle
